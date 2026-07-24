@@ -1,0 +1,49 @@
+[gd_scene load_steps=10 format=3 uid="uid://bs4h7034rudgp"]
+
+[ext_resource type="Script" uid="uid://b1j6wu3hkt2g" path="res://node_3d.gd" id="1_a0tk4"]
+[ext_resource type="Script" uid="uid://c0x6wf2flw1k2" path="res://piano_21_108.gd" id="3_jka67"]
+[ext_resource type="PackedScene" uid="uid://cvn06yowq48a8" path="res://pianohueso.glb" id="4_jka67"]
+[ext_resource type="Script" uid="uid://bt87xsx1scpaq" path="res://character_body_3d.gd" id="5_jka67"]
+[ext_resource type="Script" uid="uid://bi5gwdck1wkkf" path="res://particulas_esqueleto.gd" id="6_esqueleto"]
+[ext_resource type="Material" uid="uid://dj605pwi0n004" path="res://recursos/humo_proceso.tres" id="6_i5arm"]
+[ext_resource type="Texture2D" uid="uid://uc7kwonitbbf" path="res://humo.png" id="6_wc5p8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsk3o"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("6_wc5p8")
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_wc5p8"]
+material = SubResource("StandardMaterial3D_jsk3o")
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_a0tk4")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+script = ExtResource("5_jka67")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D"]
+transform = Transform3D(0.990512, -0.0852758, 0.107769, 0.0374159, 0.921908, 0.385598, -0.132235, -0.377907, 0.916352, 0.112107, 0.180951, 0.525357)
+current = true
+fov = 100.1
+size = 0.625
+near = 0.001
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.857936, 0.083581, -0.506913, 0.303207, 0.714148, 0.630919, 0.414743, -0.694987, 0.58735, -6.93354, 5.70421, 5.97858)
+
+[node name="pianohueso" parent="." instance=ExtResource("4_jka67")]
+
+[node name="Piano_21_108" parent="pianohueso/Armature_Piano_21_108/Skeleton3D" index="0"]
+script = ExtResource("3_jka67")
+
+[node name="Particulas" type="Node" parent="pianohueso/Armature_Piano_21_108/Skeleton3D" index="1"]
+script = ExtResource("6_esqueleto")
+material_particula = ExtResource("6_i5arm")
+mesh_particula = SubResource("QuadMesh_wc5p8")
+particula_lifetime = 19.0
+particula_cantidad = 200
+particula_spread = 7.0
+
+[editable path="pianohueso"]

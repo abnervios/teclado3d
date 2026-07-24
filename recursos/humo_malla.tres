@@ -1,0 +1,11 @@
+[gd_resource type="QuadMesh" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://recursos/humo_textura.png" id="1"]
+
+[resource]
+size = Vector2(1, 1)
+material = SubResource("mat_quad")
+
+[sub_resource type="StandardMaterial3D" id="mat_quad"]
+albedo_texture = ExtResource("1")
+transparency = 1

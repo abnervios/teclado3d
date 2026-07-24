@@ -1,0 +1,12 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dj605pwi0n004"]
+
+[resource]
+direction = Vector3(0, 1, 0)
+spread = 18.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.25
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.01
+sub_emitter_mode = 4
+sub_emitter_amount_at_start = 3
